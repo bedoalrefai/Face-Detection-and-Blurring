@@ -35,3 +35,53 @@ Install the required packages in your active environment:
 
 ```bash
 pip install mediapipe opencv-python
+```
+
+The `blaze_face_short_range.tflite` model is downloaded automatically on the first run into the project directory.
+
+## Usage
+
+Replace `v.py` with your script filename if different.
+
+### CLI Arguments
+
+| Argument | Default | Description |
+| :--- | :--- | :--- |
+| `--mode` | `webcam` | Operating mode: `webcam`, `image`, or `video` |
+| `--filePath` | `None` | Path to the input image or video (required for `image` and `video` modes) |
+| `--camera` | `0` | Webcam device index (used in `webcam` mode) |
+| `--confidence` | `0.5` | Minimum detection confidence threshold (`0.0` to `1.0`) |
+| `--blur` | `0.35` | Dynamic blur strength relative to face size (higher = stronger blur) |
+
+### Examples
+
+**Webcam Mode** (press `q` to exit):
+```bash
+python v.py --mode webcam
+```
+
+**Webcam Mode with custom confidence and blur:**
+```bash
+python v.py --mode webcam --camera 0 --confidence 0.7 --blur 0.45
+```
+
+**Image Mode:**
+```bash
+python v.py --mode image --filePath "path/to/image.jpg"
+```
+
+**Video Mode:**
+```bash
+python v.py --mode video --filePath "path/to/video.mp4" --confidence 0.6
+```
+
+## Expected Result
+
+- **Webcam:** Opens a live window showing blurred faces, individual confidence scores, and the total number of detected faces.
+- **Image / Video:** Saves the processed file inside the `output/` folder (e.g., `output/photo_blurred.png` or `output/clip_blurred.mp4`) without overwriting existing files.
+
+## Important Notes
+
+- OpenCV's `VideoWriter` processes video frames only; audio tracks from input videos are not preserved in the output file.
+- Detection accuracy depends on lighting, camera angle, resolution, and face distance.
+- If the default webcam fails to open, try passing a different index via `--camera 1`.
