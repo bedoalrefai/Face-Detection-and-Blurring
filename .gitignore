@@ -1,0 +1,19 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Project outputs & auto-downloaded model
+output/
+*.tflite
+*.tmp
+
+# VS Code & OS files
+.vscode/
+.DS_Store
+Thumbs.db
