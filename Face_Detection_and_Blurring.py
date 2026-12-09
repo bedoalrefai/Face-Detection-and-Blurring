@@ -3,7 +3,6 @@ import argparse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
-
 import cv2
 import mediapipe as mp
 
